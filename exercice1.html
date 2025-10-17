@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Exercice 1</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h1>
+            {{prenom}} {{nom}} <br>
+            <hr>
+        </h1>
+
+        <h2>
+            {{email}} <br>
+        </h2>
+
+        <h3>
+            {{telephone}} <br><br>
+            {{adresse.numero}} {{adresse.rue}} <br>
+            {{adresse.ville}}, {{adresse.province}} <br>
+            {{adresse.codePostal}} <br><br>
+            {{hobbies[0]}} - {{hobbies[1]}}
+        </h3>
+    </div>
+
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    nom: "Laroche",
+                    prenom: "Pierre",
+                    email: "pierrel@mail.com",
+                    telephone: "819-965-7410",
+                    adresse: {
+                        numero: "1585",
+                        rue: "Rue des pins",
+                        ville: "Trois-Rivières",
+                        province: "Québec",
+                        codePostal: "J8S 9S6"
+                    },
+                    hobbies: ["sport", "lecture"]
+                }
+            }
+
+        })
+
+        app.mount('#app')
+    </script>
+</body>
+
+</html>
